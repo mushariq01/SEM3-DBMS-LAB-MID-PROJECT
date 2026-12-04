@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wise Fintech — Cross-Border Payments &amp; DBMS Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
+</head>
+<body>
+  <div class="app">
+    <div class="backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="sidebar-top">
+        <a href="#overview" class="brand" data-jump="overview">
+          <span class="brand-badge" aria-hidden="true">W</span>
+          <span>
+            <strong>Wise</strong>
+            <small>Fintech Operations</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="nav">
+        <button type="button" class="nav-link active" data-view="overview">Overview</button>
+        <button type="button" class="nav-link" data-view="send">Send Money</button>
+        <button type="button" class="nav-link" data-view="accounts">Wallets</button>
+        <button type="button" class="nav-link" data-view="transfers">Transfers</button>
+        <button type="button" class="nav-link" data-view="customers">Customers &amp; KYC</button>
+        <button type="button" class="nav-link" data-view="rates">Exchange Rates</button>
+        <button type="button" class="nav-link" data-view="reports">Reports</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-note" id="backendStatusNote">
+          <span class="dot"></span>
+          <span>MySQL · InnoDB ACID</span>
+        </div>
+        <small class="credit">DBMS Lab Case Study · HITMS<br />BSCS-3B · wise_fintech_db</small>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="pageTitle">Overview</h1>
+            <p id="pageSubtitle">Case study guide, live balances, and recent cross-border activity</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-light btn-sm" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn btn-primary btn-sm" data-jump="send">+ Send Money</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- OVERVIEW / HOMEPAGE -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="liquidity-row" id="currencyLiquidityStrip"></div>
+
+          <!-- Case Study Guide for Instructor Evaluation -->
+          <div class="guide-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Core Functionalities</h2>
+                  <p>Live operations powered by the 6-table relational database</p>
+                </div>
+              </div>
+              <ul class="feature-list">
+                <li>
+                  <div>
+                    <strong>Send Money</strong>
+                    <p>Transfers money across currencies with locked exchange rates, fees, and atomic balance updates.</p>
+                  </div>
+                  <button type="button" class="link-btn" data-jump="send">Test →</button>
+                </li>
+                <li>
+                  <div>
+                    <strong>Multi-Currency Wallets</strong>
+                    <p>Hold separate balances (USD, GBP, EUR, PKR), deposit funds, or freeze wallets.</p>
+                  </div>
+                  <button type="button" class="link-btn" data-jump="accounts">Open →</button>
+                </li>
+                <li>
+                  <div>
+                    <strong>Customer Verification (KYC)</strong>
+                    <p>Manages customer verification status (VERIFIED, PENDING, REJECTED) prior to transfers.</p>
+                  </div>
+                  <button type="button" class="link-btn" data-jump="customers">Manage →</button>
+                </li>
+                <li>
+                  <div>
+                    <strong>Transfer Tracking</strong>
+                    <p>Tracks each transfer across PENDING, PROCESSING, COMPLETED, and FAILED states.</p>
+                  </div>
+                  <button type="button" class="link-btn" data-jump="transfers">Track →</button>
+                </li>
+                <li>
+                  <div>
+                    <strong>Exchange Rates &amp; Reports</strong>
+                    <p>Timestamped exchange rates, corridor volumes, fee totals, and failed transfer logs.</p>
+                  </div>
+                  <button type="button" class="link-btn" data-jump="reports">View →</button>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Abnormalities Solved &amp; How to Test</h2>
+                  <p>Database reliability guarantees ready to verify in the UI</p>
+                </div>
+              </div>
+              <div class="abnormality-list">
+                <div class="abn-item">
+                  <div class="abn-top">
+                    <span class="tag tag-ok">Idempotency</span>
+                    <button type="button" class="link-btn" data-jump="send">Try in Send Money →</button>
+                  </div>
+                  <strong>1. Duplicate Transfer on Network Retry</strong>
+                  <p><strong>Solved:</strong> <code>UNIQUE(idempotency_key)</code> + replay check returns the original transfer with zero double debit.</p>
+                  <p class="test-step"><strong>How to test:</strong> Send a transfer, click <em>Replay Last</em>, and submit again.</p>
+                </div>
+
+                <div class="abn-item">
+                  <div class="abn-top">
+                    <span class="tag tag-ok">ACID + Row Locks</span>
+                    <button type="button" class="link-btn" data-jump="send">Try in Send Money →</button>
+                  </div>
+                  <strong>2. Partial Debit or Negative Balance</strong>
+                  <p><strong>Solved:</strong> <code>BEGIN…COMMIT</code>, <code>FOR UPDATE</code> locks, and <code>balance &gt;= 0</code> check constraint.</p>
+                  <p class="test-step"><strong>How to test:</strong> Try sending <code>99999</code> — safely rolls back with balances unchanged.</p>
+                </div>
+
+                <div class="abn-item">
+                  <div class="abn-top">
+                    <span class="tag tag-warn">Compliance Gate</span>
+                    <button type="button" class="link-btn" data-jump="customers">Try in KYC / Transfers →</button>
+                  </div>
+                  <strong>3. Unverified Sender or Frozen Wallet</strong>
+                  <p><strong>Solved:</strong> Enforces <code>VERIFIED</code> KYC and <code>ACTIVE</code> account status before settlement.</p>
+                  <p class="test-step"><strong>How to test:</strong> Set a customer to <code>PENDING</code>/<code>REJECTED</code> (or freeze a wallet) and try sending.</p>
+                </div>
+
+                <div class="abn-item">
+                  <div class="abn-top">
+                    <span class="tag tag-info">Schema Constraints</span>
+                    <button type="button" class="link-btn" data-jump="accounts">Try in Wallets →</button>
+                  </div>
+                  <strong>4. Duplicate Currency Wallets &amp; Self-Transfers</strong>
+                  <p><strong>Solved:</strong> <code>UNIQUE(customer_id, currency_code)</code> and <code>sender &lt;&gt; recipient</code> rules.</p>
+                  <p class="test-step"><strong>How to test:</strong> Try opening a second <code>USD</code> wallet for Ali Khan (<code>#1</code>).</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Transfers -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Recent Transfers</h3>
+                <p>Click any row to inspect its event timeline</p>
+              </div>
+              <button type="button" class="btn btn-light btn-sm" data-jump="transfers">All Transfers</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Sender</th>
+                    <th>Recipient</th>
+                    <th>Corridor</th>
+                    <th class="num">Sent</th>
+                    <th class="num">Converted</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentTransfers"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SEND MONEY -->
+        <section class="view" id="view-send">
+          <div class="send-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>New International Transfer</h2>
+                  <p>Select sender &amp; recipient wallets, review the locked rate, and execute</p>
+                </div>
+              </div>
+              <form id="sendTransferForm" class="form" novalidate>
+                <div class="form-row-2">
+                  <label class="field">
+                    <span>Sender Wallet</span>
+                    <select id="txSender" required></select>
+                    <small class="hint" id="txSenderMeta"></small>
+                  </label>
+                  <label class="field">
+                    <span>Recipient Wallet</span>
+                    <select id="txRecipient" required></select>
+                    <small class="hint" id="txRecipientMeta"></small>
+                  </label>
+                </div>
+
+                <div class="form-row-3">
+                  <label class="field">
+                    <span>Sender Balance</span>
+                    <input type="text" id="txSenderBalance" class="mono" readonly value="—" />
+                  </label>
+                  <label class="field">
+                    <span>Amount to Send</span>
+                    <input type="number" id="txAmount" min="0.01" step="0.01" value="150.00" required />
+                  </label>
+                  <label class="field">
+                    <span>Execution Mode</span>
+                    <select id="txMode">
+                      <option value="instant">Instant ACID Settlement (COMPLETED)</option>
+                      <option value="staged">Stage Request Only (PENDING)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="field">
+                  <div class="label-bar">
+                    <span>Idempotency Key</span>
+                    <div class="inline-actions">
+                      <button type="button" class="link-btn" id="genIdemBtn">New Key</button>
+                      <button type="button" class="link-btn" id="replayIdemBtn">Replay Last</button>
+                    </div>
+                  </div>
+                  <input type="text" id="txIdempotencyKey" class="mono" required maxlength="80" />
+                  <small class="hint">Submitting the same key twice safely returns the existing transfer without duplicate debit.</small>
+                </div>
+
+                <div class="form-foot">
+                  <span class="corridor-chip" id="txCorridorBadge">—</span>
+                  <button type="submit" class="btn btn-primary">Confirm &amp; Execute</button>
+                </div>
+              </form>
+            </article>
+
+            <aside class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Quote &amp; Pre-Flight Checks</h3>
+                  <p>Live validation before database commit</p>
+                </div>
+              </div>
+
+              <div class="summary-box">
+                <div class="kv"><span>Send Amount</span><strong class="mono" id="qbSend">—</strong></div>
+                <div class="kv"><span>Fee (1.5%)</span><strong class="mono" id="qbFee">—</strong></div>
+                <div class="kv"><span>Total Debit</span><strong class="mono" id="qbTotalDebit">—</strong></div>
+                <hr class="sep" />
+                <div class="kv"><span>Exchange Rate</span><strong class="mono" id="qbRate">—</strong></div>
+                <div class="kv highlight"><span>Recipient Receives</span><strong class="mono" id="qbReceive">—</strong></div>
+                <small class="hint" id="qbRateTime"></small>
+              </div>
+
+              <div class="checks" id="txPreflightList"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- WALLETS -->
+        <section class="view" id="view-accounts">
+          <div class="toolbar">
+            <div class="filters">
+              <input type="search" id="accSearch" class="input-sm" placeholder="Search customer or currency..." />
+              <select id="accCurrencyFilter" class="input-sm">
+                <option value="">All Currencies</option>
+              </select>
+              <select id="accStatusFilter" class="input-sm">
+                <option value="">All Statuses</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="FROZEN">FROZEN</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openNewWalletModalBtn">+ Open Wallet</button>
+          </div>
+
+          <div class="wallet-grid" id="walletGrid"></div>
+        </section>
+
+        <!-- TRANSFERS -->
+        <section class="view" id="view-transfers">
+          <div class="toolbar">
+            <div class="tabs" id="txStatusTabs">
+              <button type="button" class="tab active" data-status="ALL">All</button>
+              <button type="button" class="tab" data-status="COMPLETED">Completed</button>
+              <button type="button" class="tab" data-status="PENDING">Pending</button>
+              <button type="button" class="tab" data-status="PROCESSING">Processing</button>
+              <button type="button" class="tab" data-status="FAILED">Failed</button>
+              <button type="button" class="tab" data-status="CANCELLED">Cancelled</button>
+            </div>
+            <input type="search" id="txSearch" class="input-sm" placeholder="Search name, currency, key..." />
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Sender → Recipient</th>
+                    <th>Corridor</th>
+                    <th class="num">Sent</th>
+                    <th class="num">Fee</th>
+                    <th class="num">Rate</th>
+                    <th class="num">Received</th>
+                    <th>Status</th>
+                    <th>Idempotency Key</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transfersTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- CUSTOMERS & KYC -->
+        <section class="view" id="view-customers">
+          <div class="toolbar">
+            <input type="search" id="custSearch" class="input-sm" placeholder="Search customer, email, country..." />
+            <button type="button" class="btn btn-primary btn-sm" id="openNewCustomerModalBtn">+ Register Customer</button>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Country</th>
+                    <th>Wallets</th>
+                    <th>KYC Status</th>
+                    <th>Document</th>
+                    <th class="num">Transfers</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- EXCHANGE RATES -->
+        <section class="view" id="view-rates">
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Currency Converter</h2>
+                  <p>Calculates using the latest published rate</p>
+                </div>
+              </div>
+              <div class="form">
+                <div class="form-row-3">
+                  <label class="field">
+                    <span>Amount</span>
+                    <input type="number" id="fxCalcAmount" min="0.01" step="0.01" value="1000" />
+                  </label>
+                  <label class="field">
+                    <span>From</span>
+                    <select id="fxCalcFrom"></select>
+                  </label>
+                  <label class="field">
+                    <span>To</span>
+                    <select id="fxCalcTo"></select>
+                  </label>
+                </div>
+                <div class="summary-box">
+                  <small class="hint">Converted Amount</small>
+                  <strong class="mono big-num" id="fxCalcOutput">—</strong>
+                  <small class="hint" id="fxCalcMeta">Select a pair</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Publish Exchange Rate</h2>
+                  <p>Add a new timestamped FX rate snapshot</p>
+                </div>
+              </div>
+              <form id="publishRateForm" class="form" novalidate>
+                <div class="form-row-3">
+                  <label class="field">
+                    <span>From (ISO)</span>
+                    <input type="text" id="rateFrom" maxlength="3" value="GBP" required />
+                  </label>
+                  <label class="field">
+                    <span>To (ISO)</span>
+                    <input type="text" id="rateTo" maxlength="3" value="USD" required />
+                  </label>
+                  <label class="field">
+                    <span>Rate</span>
+                    <input type="number" id="rateValue" step="0.00000001" min="0.00000001" placeholder="1.2800" required />
+                  </label>
+                </div>
+                <div class="form-foot-end">
+                  <button type="submit" class="btn btn-primary">Publish Rate</button>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Rate Snapshot History</h3>
+                <p>Timestamped rates referenced by international transfers</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Rate ID</th>
+                    <th>Corridor</th>
+                    <th class="num">Rate Value</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="ratesTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="view" id="view-reports">
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Volume by Status</h3>
+                  <p>Transfer counts, amounts &amp; fees grouped by status</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Status</th>
+                      <th class="num">Transfers</th>
+                      <th class="num">Source Sum</th>
+                      <th class="num">Fees Sum</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportStatusBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Currency Corridors</h3>
+                  <p>Settled conversion volume &amp; fees by currency pair</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Corridor</th>
+                      <th class="num">Done / Total</th>
+                      <th class="num">Settled Out</th>
+                      <th class="num">Settled In</th>
+                      <th class="num">Fees</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportCorridorsBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Failed &amp; Cancelled Transfers</h3>
+                <p>Failure records with notes from transaction history</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Route</th>
+                    <th>Corridor</th>
+                    <th class="num">Amount</th>
+                    <th>Status</th>
+                    <th>Audit Note</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="reportFailedBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Customer Account Activity</h3>
+                <p>Wallets held, KYC state, inbound &amp; outbound activity</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Country</th>
+                    <th>KYC</th>
+                    <th class="num">Wallets</th>
+                    <th class="num">Sent</th>
+                    <th class="num">Received</th>
+                    <th>Last Activity</th>
+                  </tr>
+                </thead>
+                <tbody id="reportCustomerActivityBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Details Drawer -->
+  <div class="backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerTitle">Details</h3>
+        <p id="drawerSubtitle"></p>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close details">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Modal -->
+  <div class="backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="appModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Action</h3>
+      <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-stack" id="toastRegion" aria-live="polite"></div>
+
+  <script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

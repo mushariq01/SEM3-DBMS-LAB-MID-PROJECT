@@ -1,0 +1,99 @@
+================================================================================
+WISE FINTECH — CROSS-BORDER PAYMENTS & DBMS CASE STUDY
+================================================================================
+Course: Database Management Systems (Lab) — BSCS Semester 3
+Institution: Hyderabad Institute for Technology and Management Sciences (HITMS)
+Database File: wise_fintech_db.sql (MySQL 8 / InnoDB)
+
+--------------------------------------------------------------------------------
+1. HOW THIS PROJECT WORKS
+--------------------------------------------------------------------------------
+This web application is a practical frontend + backend interface built on top of
+the 6-table relational database (`wise_fintech_db`):
+
+  1. customers                 - Customer profiles & unique email addresses
+  2. accounts                  - Multi-currency wallets (USD, GBP, EUR, PKR)
+  3. exchange_rates            - Timestamped currency conversion snapshots
+  4. transfers                 - Cross-border transfers with idempotency_key
+  5. transaction_records       - Chronological audit trail per transfer
+  6. compliance_verifications  - Customer KYC status (VERIFIED / PENDING / REJECTED)
+
+Architecture:
+  - Frontend: Plain HTML5, CSS3, and Vanilla JavaScript (`index.html`, `assets/`)
+  - Backend API: PHP 8 PDO (`api/*.php`) using prepared statements & InnoDB
+    transactions (`BEGIN ... COMMIT`, `SELECT ... FOR UPDATE`, rollback on failure)
+  - GitHub Pages Static Fallback: GitHub Pages only hosts static files (no PHP
+    or MySQL). When opened on GitHub Pages, `app.js` automatically detects that
+    PHP is unavailable and switches to an in-browser seeded copy of
+    `wise_fintech_db.sql` (labeled "Static Demo (GitHub Pages)" in the sidebar)
+    so every screen and test scenario can still be demonstrated interactively.
+
+--------------------------------------------------------------------------------
+2. HOW THE INSTRUCTOR CAN VIEW & RUN THE PROJECT
+--------------------------------------------------------------------------------
+Option A — Full Live Database Mode (XAMPP / Localhost):
+  1. Open XAMPP Control Panel and start Apache and MySQL.
+  2. Import `wise_fintech_db.sql` into MySQL / phpMyAdmin under database name:
+     `wise_fintech_db`
+  3. Place or link the project folder inside `C:\xampp\htdocs\wise_fintech`
+     (already linked on this machine).
+  4. Open in browser:
+     http://localhost/wise_fintech/
+  5. Check the bottom-left sidebar indicator: it will say "MySQL · InnoDB ACID".
+
+Option B — Online Static Demo (GitHub Pages):
+  1. Open the deployed GitHub Pages link in any browser (desktop or mobile).
+  2. Check the bottom-left sidebar indicator: it will say
+     "Static Demo (GitHub Pages)" and preload the exact sample dataset.
+
+--------------------------------------------------------------------------------
+3. FUNCTIONALITIES & HOW TO TEST EACH ONE
+--------------------------------------------------------------------------------
+The Overview homepage also lists all functionalities and solved abnormalities
+with direct jump links ("Test ->", "Open ->", "Try in Send Money ->").
+
+[1] Send Money (ACID Cross-Border Transfer)
+  - Go to "Send Money".
+  - Select Sender Wallet (e.g. #1 Ali Khan - USD) and Recipient Wallet
+    (e.g. #2 Sara Ahmed - GBP). Notice "Sender Balance" updates automatically
+    for the chosen sender while keeping recipient balances private.
+  - Enter amount (e.g. 100.00) and click "Confirm & Execute".
+  - Result: Debits sender (amount + 1.5% fee), credits recipient at the locked
+    FX rate, inserts the transfer, and writes PENDING -> PROCESSING -> COMPLETED
+    records in `transaction_records`.
+
+[2] Duplicate Transfer Prevention (Idempotency Key)
+  - On "Send Money", click "Replay Last" next to Idempotency Key and submit again.
+  - Result: `UNIQUE(idempotency_key)` + pre-check returns the original transfer
+    with a warning toast and does NOT debit the sender twice.
+
+[3] Insufficient Balance Rollback (Atomicity & CHECK Constraint)
+  - On "Send Money", enter 99999 as the amount and submit.
+  - Result: Transaction rolls back with an error; neither wallet balance changes.
+
+[4] Customer Verification (KYC Compliance Gate)
+  - Go to "Customers & KYC".
+  - Click "KYC" on any customer to switch between VERIFIED, PENDING, REJECTED,
+    or click "Activity" to inspect all wallets and transfers for that customer.
+  - Attempting to send or settle a transfer for an unverified (PENDING or
+    REJECTED) customer is blocked until verified.
+
+[5] Multi-Currency Wallets & Schema Constraints
+  - Go to "Wallets".
+  - Click "+ Open Wallet" and try opening a second USD wallet for Ali Khan (#1).
+    Result: Blocked by `uq_customer_currency` (one wallet per currency/customer).
+  - Test "Deposit" and "Freeze" / "Activate" / "Close" on any wallet. Frozen
+    accounts cannot send, receive, or accept deposits.
+
+[6] Transfer Tracking & Staged Lifecycle
+  - Go to "Transfers" and click "Track" on any transfer to open its timeline.
+  - Create a transfer using "Stage Request Only (PENDING)" in Send Money, then
+    track it in Transfers to advance it step-by-step (Processing -> Complete /
+    Failed / Cancelled).
+
+[7] Exchange Rates & Reports
+  - Go to "Exchange Rates" to use the live currency converter or publish a new
+    rate snapshot (enforces from_currency <> to_currency and rate > 0).
+  - Go to "Reports" to inspect Volume by Status, Currency Corridors, Failed
+    Transfers Audit, and Customer Account Activity.
+================================================================================
