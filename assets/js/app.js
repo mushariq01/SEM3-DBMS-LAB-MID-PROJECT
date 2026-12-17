@@ -477,7 +477,8 @@
   }
 
   function switchView(name) {
-    const view = VIEWS[name] ? name : 'overview';
+    const view = Object.hasOwn(VIEWS, name) ? name : 'overview';
+    window.scrollTo(0, 0);
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
     document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
 
@@ -1313,10 +1314,25 @@
     });
   }
 
+  function showPage() {
+    const hash = window.location.hash.slice(1);
+    const onCover = !Object.hasOwn(VIEWS, hash);
+    document.getElementById('cover').hidden = !onCover;
+    document.querySelector('.app').hidden = onCover;
+    if (onCover) {
+      closeSidebar();
+      closeDrawer();
+      closeModal();
+      window.scrollTo(0, 0);
+    } else {
+      switchView(hash);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     bindEvents();
-    const hash = window.location.hash.replace('#', '');
-    if (VIEWS[hash]) switchView(hash);
+    window.addEventListener('hashchange', showPage);
+    showPage();
     loadAll();
   });
 })();

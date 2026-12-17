@@ -7,33 +7,68 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/css/cover.css" />
 </head>
 <body>
-  <div class="app">
+  <main class="cover" id="cover">
+    <header class="masthead">
+      <img src="logo.png" width="651" height="170" alt="Hyderabad Institute for Technology and Management Sciences" />
+      <div>Department of Computer Science
+        <span>CS – B · Batch 2025 · Semester 3</span>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="intro">
+        <p class="eyebrow">Database Management Systems — Lab</p>
+        <h1>Wise<span>.</span></h1>
+        <h2>Fintech’s Technology Stack</h2>
+        <p class="topic">Database Design and GUI</p>
+        <a class="enter" href="#overview">Open dashboard
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+        </a>
+      </div>
+      <img class="globe" src="assets/routes.svg" alt="" width="560" height="500" />
+    </div>
+    <footer class="credits">
+      <div>
+        <h3>Submitted by</h3>
+        <ul>
+          <li>Muhammad Shariq <span>25BSCS146</span></li>
+          <li>Abdul Sami KK <span>25BSCS114</span></li>
+          <li>Neha Nadeem <span>25BSCS142</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Submitted to</h3>
+        Sir Sharik <span>5 December 2026</span>
+      </div>
+    </footer>
+  </main>
+  <div class="app" hidden>
     <div class="backdrop" id="sidebarBackdrop"></div>
 
     <!-- Navigation Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navigation">
       <div class="sidebar-top">
-        <a href="#overview" class="brand" data-jump="overview">
+        <a href="#cover" class="brand" aria-label="Wise project cover">
           <span class="brand-badge" aria-hidden="true">W</span>
           <span>
             <strong>Wise</strong>
-            <small>Fintech Operations</small>
+            <small>Back to project cover</small>
           </span>
         </a>
         <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">✕</button>
       </div>
 
       <nav class="nav">
-        <button type="button" class="nav-link active" data-view="overview">Overview</button>
-        <button type="button" class="nav-link" data-view="send">Send Money</button>
-        <button type="button" class="nav-link" data-view="accounts">Wallets</button>
-        <button type="button" class="nav-link" data-view="transfers">Transfers</button>
-        <button type="button" class="nav-link" data-view="customers">Customers &amp; KYC</button>
-        <button type="button" class="nav-link" data-view="rates">Exchange Rates</button>
-        <button type="button" class="nav-link" data-view="reports">Reports</button>
+        <button type="button" class="nav-link active" data-view="overview"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>Overview</button>
+        <button type="button" class="nav-link" data-view="send"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8zM11 13 21 3" /></svg>Send Money</button>
+        <button type="button" class="nav-link" data-view="accounts"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M21 12h-5a2 2 0 0 0 0 4h5z" /></svg>Wallets</button>
+        <button type="button" class="nav-link" data-view="transfers"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4" /></svg>Transfers</button>
+        <button type="button" class="nav-link" data-view="customers"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 20a6 6 0 0 1 12 0M16 5a4 4 0 0 1 0 7m1 3q5 1 5 5" /></svg>Customers &amp; KYC</button>
+        <button type="button" class="nav-link" data-view="rates"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5" /></svg>Exchange Rates</button>
+        <button type="button" class="nav-link" data-view="reports"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8" /></svg>Reports</button>
       </nav>
 
       <div class="sidebar-foot">
@@ -62,7 +97,7 @@
       </header>
 
       <main class="container">
-        <!-- OVERVIEW / HOMEPAGE -->
+        <!-- OVERVIEW -->
         <section class="view active" id="view-overview">
           <div class="kpi-grid" id="overviewKpis"></div>
           <div class="liquidity-row" id="currencyLiquidityStrip"></div>
@@ -579,6 +614,6 @@
   <!-- Toasts -->
   <div class="toast-stack" id="toastRegion" aria-live="polite"></div>
 
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

@@ -9,9 +9,9 @@
   --text-muted: #475569;
   --text-light: #64748b;
 
-  --forest: #163300;
-  --lime: #9fe870;
-  --lime-hover: #8ee05a;
+  --navy: #0b2239;
+  --gold: #ffcf6c;
+  --gold-hover: #ffdc95;
 
   --ok-bg: #dcfce7;
   --ok-text: #166534;
@@ -77,8 +77,9 @@ code {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-w);
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  background: var(--navy);
+  overflow-y: auto;
+  border-right: 1px solid #30485e;
   display: flex;
   flex-direction: column;
   z-index: 40;
@@ -90,7 +91,7 @@ code {
   align-items: center;
   justify-content: space-between;
   padding: 18px 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #30485e;
 }
 
 .brand {
@@ -98,15 +99,15 @@ code {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--text);
+  color: white;
 }
 
 .brand-badge {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--lime);
-  color: var(--forest);
+  background: var(--gold);
+  color: var(--navy);
   font-weight: 700;
   font-size: 16px;
   display: grid;
@@ -122,24 +123,27 @@ code {
 .brand small {
   display: block;
   font-size: 11px;
-  color: var(--text-light);
+  color: #b5c9db;
 }
 
 .nav {
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
   flex: 1;
 }
 
 .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
   padding: 9px 12px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-muted);
+  color: #d5e1ec;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 500;
@@ -149,19 +153,19 @@ code {
 }
 
 .nav-link:hover {
-  background: var(--surface-alt);
-  color: var(--text);
+  background: #193753;
+  color: white;
 }
 
 .nav-link.active {
-  background: #ecf9e1;
-  color: var(--forest);
+  background: var(--gold);
+  color: var(--navy);
   font-weight: 600;
 }
 
 .sidebar-foot {
   padding: 14px 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #30485e;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -173,7 +177,7 @@ code {
   gap: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--ok-text);
+  color: #bcf3dc;
 }
 
 .dot {
@@ -185,7 +189,7 @@ code {
 
 .credit {
   font-size: 11px;
-  color: var(--text-light);
+  color: #b5c9db;
   line-height: 1.4;
 }
 
@@ -346,8 +350,8 @@ code {
   display: inline-block;
   padding: 3px 8px;
   border-radius: 6px;
-  background: #ecf9e1;
-  color: var(--forest);
+  background: #fff3d9;
+  color: var(--navy);
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   font-weight: 600;
@@ -468,12 +472,12 @@ code {
 }
 
 .btn-primary {
-  background: var(--lime);
-  color: var(--forest);
+  background: var(--gold);
+  color: var(--navy);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--lime-hover);
+  background: var(--gold-hover);
 }
 
 .btn-light {
@@ -506,7 +510,7 @@ code {
   background: none;
   border: 0;
   padding: 2px 4px;
-  color: var(--forest);
+  color: var(--navy);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -547,8 +551,8 @@ select {
 
 input:focus,
 select:focus {
-  border-color: var(--forest);
-  box-shadow: 0 0 0 3px rgba(159, 232, 112, 0.35);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(74, 142, 190, 0.35);
 }
 
 input[readonly] {
@@ -674,13 +678,13 @@ input[readonly] {
 }
 
 .kv.highlight strong {
-  color: var(--forest);
+  color: var(--navy);
   font-size: 16px;
 }
 
 .big-num {
   font-size: 20px;
-  color: var(--forest);
+  color: var(--navy);
 }
 
 .sep {
@@ -738,9 +742,9 @@ input[readonly] {
 }
 
 .tab.active {
-  background: var(--forest);
+  background: var(--navy);
   color: #ffffff;
-  border-color: var(--forest);
+  border-color: var(--navy);
 }
 
 /* Wallets */
@@ -1015,7 +1019,7 @@ input[readonly] {
 .toast {
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--forest);
+  border-left: 4px solid var(--navy);
   border-radius: var(--radius-sm);
   padding: 11px 14px;
   box-shadow: var(--shadow-lg);

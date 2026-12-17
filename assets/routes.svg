@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500">
+  <defs>
+    <radialGradient id="sea" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#204b68"/><stop offset="1" stop-color="#091e34"/>
+    </radialGradient>
+    <pattern id="land" patternUnits="userSpaceOnUse" width="5" height="5">
+      <circle cx="2.5" cy="2.5" r="1.6" fill="#85b9cc"/>
+    </pattern>
+    <clipPath id="world"><circle cx="280" cy="250" r="201"/></clipPath>
+    <g id="pin" fill="#ffcf65">
+      <circle r="13" opacity=".2"/><circle r="6" stroke="#0b2239" stroke-width="2"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#6796ac">
+    <circle cx="280" cy="250" r="227" opacity=".45" stroke-dasharray="1 6"/>
+    <circle cx="280" cy="250" r="214" opacity=".25"/>
+    <circle cx="280" cy="250" r="201" fill="url(#sea)"/>
+    <g opacity=".35" clip-path="url(#world)">
+      <ellipse cx="280" cy="250" rx="175" ry="201"/>
+      <ellipse cx="280" cy="250" rx="107" ry="201"/>
+      <path d="M280 49v402M79 250h402M79 172Q280 208 481 172M79 100Q280 155 481 100M79 328Q280 292 481 328M79 400Q280 345 481 400"/>
+    </g>
+  </g>
+  <g clip-path="url(#world)" fill="url(#land)">
+    <!-- Atlantic, Europe and Africa -->
+    <path d="M156 61l60 1 11 20-18 24-21 4-6 19-14 2-14-35zM211 134l12-8 13 6-9 8z
+      M247 151l9 8-1 10 8 9-18 2 5-10zM236 165l8-3-4 14-8-1z
+      M268 146l9-19 25-20 22 3 8 14-21 7-9 15 8 1 6-11 14 6-6 16-27 4-5-8-9 1 1-16-8 13z"/>
+    <path d="M253 213l23-7 13 8 4 9 14-6 29 5 13 28 13 17 20-4-9 17-17 17 1 19-12 9-3 16-11 8-8 21-18 7-7-17-7-23 4-20-12-19 1-10-10-6-10 4-23-2-15-19 2-19 11-10 1-11zM368 319l8-6-5 23-11 9-2-13z"/>
+    <!-- Eurasia -->
+    <path d="M240 191l21-2-3-7 13-10 13-3 4-10 10 7 27-14 6-22 16-7-6-12 42-18 60 14 50 49 4 114-26 15-10-17-8-17-9 11-9 31-10-16-6-24-13-10-26-3-10-13-6 1 9 16 9-1 9 8-29 14-17-35-9-4-4-12-23 2-2-9 11-5 11 4-5-12-14 1-9 8-2 11-13-21-9-3 5 11 8 5-5 6-14-16-15 2-5 14-19 1z"/>
+    <!-- Americas -->
+    <path d="M62 93l81-16 7 20-18 19 19 10-12 21 24-7 14 27-20 7-8 12-13 3-16 21-4 17-10-16-12 8 1 14 17 14 17-3 14 10-9 10-18-11-22-2-28-34zM124 268l15-5 21 9 5 11 16 2 7 13 23 6-7 23-19 11-6 20-17 8-7 29-14 12-10-47 2-31-21-30z"/>
+  </g>
+  <g fill="none" stroke="#f6c869" stroke-width="1.7" stroke-linecap="round">
+    <path class="route" d="M111 207Q155 72 251 170Q345 121 406 243"/>
+    <path class="route" d="M111 207Q225 346 406 243"/>
+    <path opacity=".65" stroke-dasharray="3 6" d="M160 304Q153 216 251 170M406 243Q478 390 323 350"/>
+    <path opacity=".55" d="M87 192C-86 351 159 397 443 242Q602 148 470 138"/>
+  </g>
+  <use href="#pin" x="111" y="207"/><use href="#pin" x="251" y="170"/>
+  <use href="#pin" x="406" y="243"/><use href="#pin" x="160" y="304"/><use href="#pin" x="323" y="350"/>
+  <g fill="#102e48" stroke="#e9bd62" stroke-width="1.5">
+    <circle cx="75" cy="167" r="27"/><circle cx="376" cy="88" r="24"/><circle cx="477" cy="309" r="28"/>
+  </g>
+  <g text-anchor="middle" fill="#ffda88" font-family="Georgia,serif" font-size="30">
+    <text x="75" y="177">$</text><text x="376" y="98">£</text><text x="477" y="318" font-size="25">Rs</text>
+  </g>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .route { stroke-dasharray: 500; animation: draw 1.6s ease-out both }
+      @keyframes draw { from { stroke-dashoffset: 500 } to { stroke-dashoffset: 0 } }
+    }
+  </style>
+</svg>
